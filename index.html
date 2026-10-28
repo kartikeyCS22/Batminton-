@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10b981">
+<script>(function(){var t=null;try{t=localStorage.getItem('bt_theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=document.querySelector('meta[name=theme-color]');if(m&&t==='dark')m.setAttribute('content','#0a0f1d')})();</script>
 <title>Courtrix — Badminton Tournament Manager</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap');
@@ -525,7 +529,7 @@ ul.rules li:hover::before{transform:rotate(360deg) scale(1.15)}
 ul.rules li:nth-child(1){animation-delay:.25s}ul.rules li:nth-child(2){animation-delay:.33s}ul.rules li:nth-child(3){animation-delay:.41s}ul.rules li:nth-child(4){animation-delay:.49s}ul.rules li:nth-child(5){animation-delay:.57s}ul.rules li:nth-child(6){animation-delay:.65s}
 
 /* ---------- champion ---------- */
-.champion-card{position:relative;isolation:isolate;border-radius:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 61' preserveAspectRatio='none'%3E%3Crect width='67' height='61' fill='%23f59e0b' fill-opacity='.04'/%3E%3Crect x='67' width='67' height='61' fill='%23f59e0b' fill-opacity='.04'/%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='.22' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='.8' y='.8' width='132.4' height='59.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M.8 4.6H133.2M.8 56.4H133.2' vector-effect='non-scaling-stroke' /%3E%3Cpath d='M47.2 .8V60.2M86.8 .8V60.2' vector-effect='non-scaling-stroke' /%3E%3Cpath d='M8.4 .8V60.2M125.6 .8V60.2' vector-effect='non-scaling-stroke' /%3E%3Cpath d='M.8 30.5H47.2M86.8 30.5H133.2' vector-effect='non-scaling-stroke' /%3E%3C/g%3E%3Crect x='66.3' y='0' width='1.4' height='61' fill='%2392400e' fill-opacity='0.056999999999999995'/%3E%3Cpath d='M67 0V61' stroke='%2392400e' stroke-opacity='0.0825' stroke-width='3' stroke-dasharray='1.6 1.6' vector-effect='non-scaling-stroke' fill='none'/%3E%3Crect x='65.4' y='0' width='3.2' height='3' fill='%2392400e' fill-opacity='0.105'/%3E%3Crect x='65.4' y='58' width='3.2' height='3' fill='%2392400e' fill-opacity='0.105'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(180deg,var(--gold-dim),#fff)}
+.champion-card{position:relative;isolation:isolate;border-radius:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 61' preserveAspectRatio='none'%3E%3Crect width='67' height='61' fill='%23f59e0b' fill-opacity='.04'/%3E%3Crect x='67' width='67' height='61' fill='%23f59e0b' fill-opacity='.04'/%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='.22' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='.8' y='.8' width='132.4' height='59.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M.8 4.6H133.2M.8 56.4H133.2' vector-effect='non-scaling-stroke' /%3E%3Cpath d='M47.2 .8V60.2M86.8 .8V60.2' vector-effect='non-scaling-stroke' /%3E%3Cpath d='M8.4 .8V60.2M125.6 .8V60.2' vector-effect='non-scaling-stroke' /%3E%3Cpath d='M.8 30.5H47.2M86.8 30.5H133.2' vector-effect='non-scaling-stroke' /%3E%3C/g%3E%3Crect x='66.3' y='0' width='1.4' height='61' fill='%2392400e' fill-opacity='0.056999999999999995'/%3E%3Cpath d='M67 0V61' stroke='%2392400e' stroke-opacity='0.0825' stroke-width='3' stroke-dasharray='1.6 1.6' vector-effect='non-scaling-stroke' fill='none'/%3E%3Crect x='65.4' y='0' width='3.2' height='3' fill='%2392400e' fill-opacity='0.105'/%3E%3Crect x='65.4' y='58' width='3.2' height='3' fill='%2392400e' fill-opacity='0.105'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(180deg,var(--gold-dim),var(--grad-end,#fff))}
 .champion-glow{display:block;position:absolute;z-index:-1;left:50%;top:76px;width:620px;height:620px;margin:-310px 0 0 -310px;pointer-events:none;
  background:repeating-conic-gradient(rgba(245,158,11,.26) 0 8deg,transparent 8deg 16deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 66%);mask:radial-gradient(circle,#000 0,transparent 66%);animation:spin 22s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -746,6 +750,85 @@ ul.rules li:hover::before{transform:rotate(-8deg) scale(1.12)}
 }
 @media print{.topbar{background:#fff!important;color:#000;box-shadow:none}.topbar .wordmark{color:#000}.topbar .subtitle{color:#555}}
 
+
+/* ================= DARK MODE ================= */
+.hero-theme{position:absolute;top:14px;right:14px;z-index:3;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px)}
+.hero-theme:hover:not(:disabled){background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}
+@media print{.hero-theme{display:none!important}}
+@media screen{
+:root[data-theme="dark"]{color-scheme:dark;
+--bg:#0a0f1d;--surface:#131a2b;--surface-2:#1b2438;--card-border:#27324b;
+--emerald-bright:#34d399;--emerald-dim:rgba(16,185,129,.16);--emerald-line:rgba(52,211,153,.38);
+--blue-bright:#93b4ff;--blue-dim:rgba(59,130,246,.17);--blue-line:rgba(96,165,250,.4);
+--purple-bright:#c4b5fd;--purple-dim:rgba(124,58,237,.2);
+--cyan-bright:#67e8f9;--cyan-dim:rgba(8,145,178,.2);
+--ink:#e8edf7;--mut:#a5b1c8;--faint:#7f8ca6;
+--gold-bright:#fbbf24;--gold-dim:rgba(245,158,11,.15);
+--red:#f87171;--red-dim:rgba(248,113,113,.14);
+--lime-dim:rgba(132,204,22,.16);--lime-line:rgba(163,230,53,.4);--grad-end:var(--surface);
+--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.75)}
+:where([data-theme="dark"]) body{background:radial-gradient(900px 520px at 6% -8%,rgba(16,185,129,.13),transparent 60%),radial-gradient(800px 520px at 100% 0,rgba(37,99,235,.15),transparent 55%),radial-gradient(#1d2842 1px,transparent 1.3px) 0 0/22px 22px,var(--bg)}
+:where([data-theme="dark"]) *{scrollbar-color:#3a4766 transparent}
+:where([data-theme="dark"]) ::-webkit-scrollbar-thumb{background:#3a4766;background-clip:content-box}
+:where([data-theme="dark"]) ::selection{background:rgba(52,211,153,.35);color:#fff}
+/* surfaces */
+:where([data-theme="dark"]) .card{border-color:var(--card-border)}
+:where([data-theme="dark"]) .card>h2{color:var(--mut)}
+:where([data-theme="dark"]) .stepper{background:rgba(19,26,43,.78)}
+:where([data-theme="dark"]) .mini{background:rgba(19,26,43,.95);box-shadow:0 6px 20px -12px rgba(0,0,0,.7)}
+:where([data-theme="dark"]) .tabbar{background:rgba(19,26,43,.96)}
+:where([data-theme="dark"]) .modal-overlay{background:rgba(2,6,16,.62)}
+:where([data-theme="dark"]) .match-card{background:linear-gradient(180deg,rgba(16,185,129,.1),var(--surface) 60%)}
+:where([data-theme="dark"]) input{background:var(--surface-2)}
+:where([data-theme="dark"]) .player-field:focus-within{background:var(--surface)}
+/* buttons */
+:where([data-theme="dark"]) .btn:hover{border-color:#3a4766}
+:where([data-theme="dark"]) .btn-destructive{border-color:rgba(248,113,113,.4)}
+:where([data-theme="dark"]) .btn-destructive:hover{background:rgba(248,113,113,.24)}
+:where([data-theme="dark"]) .win-btn{background:linear-gradient(180deg,var(--surface-2),var(--emerald-dim));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 18px -16px rgba(16,185,129,.9)}
+:where([data-theme="dark"]) .win-btn-b{background:linear-gradient(180deg,var(--surface-2),var(--blue-dim));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 18px -16px rgba(37,99,235,.9)}
+/* status colours that were hard-coded */
+:where([data-theme="dark"]) .status-live{color:#bef264}
+:where([data-theme="dark"]) .pill-playing,:where([data-theme="dark"]) .chip-playing{color:#bef264}
+:where([data-theme="dark"]) .ko-alert.semi{border-color:rgba(245,158,11,.4)}
+:where([data-theme="dark"]) .ko-alert.final{border-color:rgba(248,113,113,.4)}
+/* tables */
+:where([data-theme="dark"]) tbody tr:nth-child(even){background:transparent}
+:where([data-theme="dark"]) tr:nth-child(even):where(:not(.hist-ko)) td{background:rgba(255,255,255,.025)}
+:where([data-theme="dark"]) tr:hover td{background:var(--surface-2)}
+/* stat tiles */
+:where([data-theme="dark"]) .stats-grid .stat-card{background-image:radial-gradient(160px 110px at 100% 0,var(--glow,rgba(16,185,129,.17)),transparent 72%),linear-gradient(180deg,#172034,#131a2b)}
+:where([data-theme="dark"]) .stats-grid .stat-card:hover{background-image:radial-gradient(240px circle at var(--sx,50%) var(--sy,0%),rgba(16,185,129,.12),transparent 65%),radial-gradient(160px 110px at 100% 0,var(--glow,rgba(16,185,129,.17)),transparent 72%),linear-gradient(180deg,#172034,#131a2b)}
+:where([data-theme="dark"]) .stat-value{background:linear-gradient(135deg,var(--ink),#b6c2d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+:where([data-theme="dark"]) .stat-card[data-tip]::after,:where([data-theme="dark"]) #toast{background:var(--surface-2);color:var(--ink);border:1px solid var(--card-border)}
+/* scoreboard */
+:where([data-theme="dark"]) .scoreboard::before{filter:invert(1) hue-rotate(180deg)}
+:where([data-theme="dark"]) .scoreboard::after{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:260% 100%}
+:where([data-theme="dark"]) .vs-sep{background:linear-gradient(135deg,#2a3654,#1b2438);border:1px solid var(--card-border)}
+:where([data-theme="dark"]) .av{box-shadow:0 12px 18px -10px rgba(5,150,105,.9),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(255,255,255,.1)}
+:where([data-theme="dark"]) .av-b{box-shadow:0 12px 18px -10px rgba(29,78,216,.9),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(255,255,255,.1)}
+/* bracket + champion */
+:where([data-theme="dark"]) .bracket-node{background:var(--surface);box-shadow:none}
+:where([data-theme="dark"]) .bracket-live{background:linear-gradient(180deg,rgba(16,185,129,.14),var(--surface))}
+:where([data-theme="dark"]) .bracket-final{background:linear-gradient(135deg,rgba(245,158,11,.16),var(--surface));border-color:rgba(245,158,11,.45)}
+:where([data-theme="dark"]) .bracket-done{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+:where([data-theme="dark"]) .champion-trophy{box-shadow:0 0 0 10px rgba(245,158,11,.28),0 0 0 22px rgba(245,158,11,.1),0 26px 40px -12px rgba(217,119,6,.55)}
+:where([data-theme="dark"]) .podium{background:var(--surface);border-color:rgba(245,158,11,.4)}
+/* toasts */
+:where([data-theme="dark"]) .t{background:var(--surface);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+:where([data-theme="dark"]) .t-green{background:linear-gradient(var(--emerald-dim),var(--emerald-dim)),var(--surface)}
+:where([data-theme="dark"]) .t-red{background:linear-gradient(var(--red-dim),var(--red-dim)),var(--surface)}
+:where([data-theme="dark"]) .t-yellow{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--surface)}
+/* motion that used light colours */
+@keyframes flashLd{from{background:rgba(132,204,22,.28)}to{background:transparent}}
+@keyframes flashGd{from{background:rgba(16,185,129,.3)}to{background:transparent}}
+@keyframes flashRd{from{background:rgba(248,113,113,.28)}to{background:transparent}}
+:where([data-theme="dark"]) tr.row-w td{animation:flashLd 1.6s}
+:where([data-theme="dark"]) tr.row-e td{animation:flashRd 1.8s}
+:where([data-theme="dark"]) tr.row-q td{animation:flashGd 1.8s}
+:where([data-theme="dark"]) .wipe::before{background:linear-gradient(90deg,transparent,rgba(16,185,129,.12) 55%,rgba(132,204,22,.35) 96%,rgba(255,255,255,.35) 100%)}
+}
+
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>
@@ -793,10 +876,23 @@ function setTitle(){var t='Courtrix · Badminton Tournament',ic='🏸';
   else if(S.stage==='champion'){t='🏆 '+S.players[S.champion].name+' wins!';ic='🏆'}}catch(e){}
   document.title=t;var l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}
   l.href=ic==='🏸'?FAV:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">'+ic+'</text></svg>')}
+/* ===== dark mode ===== */
+ICON.moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+ICON.sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function isDark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function themeLabel(){var d=isDark();return (d?ICON.sun:ICON.moon)+'<span class="lbl"> '+(d?'Light':'Dark')+'</span>'}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0a0f1d':'#10b981');
+  document.querySelectorAll('.theme-btn').forEach(function(b){b.innerHTML=themeLabel();b.setAttribute('aria-pressed',t==='dark'?'true':'false')});
+}
+function toggleTheme(){var t=isDark()?'light':'dark';try{localStorage.setItem('bt_theme',t)}catch(e){}applyTheme(t)}
+try{var _mq=matchMedia('(prefers-color-scheme: dark)'),_onMq=function(e){var v=null;try{v=localStorage.getItem('bt_theme')}catch(x){}if(v!=='dark'&&v!=='light')applyTheme(e.matches?'dark':'light')};
+  if(_mq.addEventListener)_mq.addEventListener('change',_onMq);else if(_mq.addListener)_mq.addListener(_onMq)}catch(e){}
 function densLabel(){return ICON.rows+'<span class="lbl"> '+(compact?'Comfortable':'Compact')+'</span>'}
 function toggleDensity(){compact=!compact;try{localStorage.setItem('bt_dens',compact?'1':'0')}catch(e){}document.body.classList.toggle('compact',compact);var b=document.getElementById('dens');if(b)b.innerHTML=densLabel()}
 function help(){closeBig();var o=document.createElement('div');o.className='modal-overlay big';o.onclick=function(e){if(e.target===o)closeBig()};
-  o.innerHTML='<div class="card modal-card"><h2 class="big-title">Keyboard shortcuts</h2><table class="keys">'+[['A or 1','Player A wins'],['B or 2','Player B wins'],['Z','Undo last result'],['M','Mute / unmute sound'],['?','Show this help']].map(function(r){return '<tr><td><kbd>'+r[0]+'</kbd></td><td>'+r[1]+'</td></tr>'}).join('')+'</table><button class="btn btn-primary big-btn" onclick="closeBig()">Got it</button></div>';
+  o.innerHTML='<div class="card modal-card"><h2 class="big-title">Keyboard shortcuts</h2><table class="keys">'+[['A or 1','Player A wins'],['B or 2','Player B wins'],['Z','Undo last result'],['M','Mute / unmute sound'],['D','Toggle dark mode'],['?','Show this help']].map(function(r){return '<tr><td><kbd>'+r[0]+'</kbd></td><td>'+r[1]+'</td></tr>'}).join('')+'</table><button class="btn btn-primary big-btn" onclick="closeBig()">Got it</button></div>';
   document.body.appendChild(o)}
 function pick(w){if(busy)return;busy=true;var q=S.stage==='qual',m=q?S.current:curSeries(),no=q?S.history.length+1:m.g.length+1;
   var sb=document.querySelector('.match-card .scoreboard'),mc=document.querySelector('.match-card');
@@ -849,6 +945,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='?'){help();return}
   var k=e.key.toLowerCase();
   if(k==='m'){toggleSound();return}
+  if(k==='d'){toggleTheme();return}
   if(showReset||busy||S.stage==='setup'||S.stage==='champion')return;
   if(k==='z'){undoLast();return}
   var s=S.stage==='qual'?S.current:curSeries();if(!s)return;
@@ -1019,6 +1116,7 @@ function render(){
   h+='<header class="topbar"><div class="brand">'+brandHTML()+'</div>'+
     '<div class="topbar-right"><span class="status-badge '+statusClass()+'">'+statusLabel()+'</span>'+
     '<button class="btn" id="snd" onclick="toggleSound()" title="Sound (M)">'+sndLabel()+'</button>'+
+    '<button class="btn theme-btn" onclick="toggleTheme()" title="Toggle dark mode (D)" aria-label="Toggle dark mode" aria-pressed="'+(isDark()?'true':'false')+'">'+themeLabel()+'</button>'+
     '<button class="btn hide-sm" id="dens" onclick="toggleDensity()" title="Table density">'+densLabel()+'</button>'+
     '<button class="btn hide-sm hide-touch" onclick="help()" title="Keyboard shortcuts (?)">'+ICON.kbd+'</button>'+
     '<button class="btn" onclick="copySummary()" title="Copy results as text">'+ICON.copy+'<span class="lbl"> Copy</span></button>'+
@@ -1176,7 +1274,7 @@ function courtSVG(fit){
    '<path d="M67 0V61" stroke-width="1.6" stroke-dasharray=".9 .9" opacity=".6"/>'+
    '<rect x="65.6" y="0" width="2.8" height="2.4" fill="currentColor" stroke="none"/><rect x="65.6" y="58.6" width="2.8" height="2.4" fill="currentColor" stroke="none"/></svg>'}
 function heroHTML(){return '<section class="hero">'+courtSVG(window.innerWidth>760?'xMidYMid meet':'xMidYMid slice')+'<div class="rally" aria-hidden="true">'+['','gh g1','gh g2'].map(function(c){return '<div class="rx '+c+'"><div class="ry"><div class="ri">'+ICON.shuttle+'</div></div></div>'}).join('')+'</div>'+
-  '<div class="hero-in"><span class="brand-mark">'+LOGO+'</span>'+wordmark()+'<p class="hero-tag">Badminton Tournament Manager</p><p class="hero-sub">Qualifiers, semi-finals and the grand final — all played out on one court.</p></div></section>'}
+  '<button class="btn theme-btn hero-theme" onclick="toggleTheme()" title="Toggle dark mode (D)" aria-label="Toggle dark mode" aria-pressed="'+(isDark()?'true':'false')+'">'+themeLabel()+'</button><div class="hero-in"><span class="brand-mark">'+LOGO+'</span>'+wordmark()+'<p class="hero-tag">Badminton Tournament Manager</p><p class="hero-sub">Qualifiers, semi-finals and the grand final — all played out on one court.</p></div></section>'}
 var FAV='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#059669"/><stop offset=".6" stop-color="#10b981"/><stop offset="1" stop-color="#84cc16"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><g transform="rotate(38 24 22)"><path d="M17.4 27.6 9.6 7.6C17 4.4 31 4.4 38.4 7.6L30.6 27.6Z" fill="#fff"/><path d="M24 6.2V27.4M15.1 8.4 20.5 27M32.9 8.4 27.5 27" stroke="#059669" stroke-width="1.4" stroke-linecap="round"/><rect x="16" y="26.6" width="16" height="3.2" rx="1.6" fill="#fff"/><path d="M16.6 30.4a7.4 7.4 0 0 0 14.8 0Z" fill="#fbbf24"/></g></svg>');
 (function(){
   var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
