@@ -829,6 +829,103 @@ ul.rules li:hover::before{transform:rotate(-8deg) scale(1.12)}
 :where([data-theme="dark"]) .wipe::before{background:linear-gradient(90deg,transparent,rgba(16,185,129,.12) 55%,rgba(132,204,22,.35) 96%,rgba(255,255,255,.35) 100%)}
 }
 
+/* ================= v8 — setup flow: count, saved players, shuffle ================= */
+:root{--sx-lime:#4d7c0f}:root[data-theme="dark"]{--sx-lime:#bef264}
+body[data-stage="setup"] #app>.card{grid-column:1/-1}
+#sx{grid-column:1/-1;min-width:0;scroll-margin-top:12px}
+.hero.min{min-height:140px;padding:22px 16px}
+.hero.min .hero-tag,.hero.min .hero-sub{display:none}
+.hero.min .brand-mark{width:50px;height:50px;border-radius:17px;margin-bottom:10px}.hero.min .brand-mark svg{width:36px;height:36px}
+.hero.min .wordmark{font-size:clamp(1.7rem,8vw,2.5rem)}
+.sx-in{animation:rise .45s var(--ease) both}
+.sx-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.sx-seg{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;padding:10px 12px;border-radius:16px;border:1px solid var(--card-border);background:var(--surface);color:var(--faint);transition:.2s}
+.sx-seg:disabled{cursor:default}
+.sx-seg-n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.78rem;background:var(--surface-2);flex:none}
+.sx-seg-n svg{width:14px;height:14px}
+.sx-seg-t{min-width:0}.sx-seg b{display:block;font-size:.82rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-seg small{display:block;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-seg.done{cursor:pointer}.sx-seg.done .sx-seg-n{background:var(--emerald);color:#fff}.sx-seg.done:hover{border-color:var(--emerald-line)}
+.sx-seg.cur{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-dim)}.sx-seg.cur b{color:var(--ink)}
+.sx-seg.cur .sx-seg-n{background:linear-gradient(135deg,#84cc16,#10b981);color:#fff}
+.sx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sx-head h2{margin:0}
+.sx-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:.72rem;font-weight:800;background:var(--surface-2);color:var(--mut)}
+.sx-pill.ok{background:var(--emerald-dim);color:var(--emerald-bright)}
+.sx-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sx-note{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--mut)}
+.sx-hint{margin:12px 0 0;font-size:.74rem;color:var(--faint)}
+.sx-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.sx-foot .sx-hint{margin:0}
+/* step 1 */
+.sx-cnt{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 14px}
+.sx-cnt-btn{width:56px;height:56px;border-radius:18px;border:1px solid var(--card-border);background:var(--surface-2);color:var(--ink);font-size:1.7rem;font-weight:700;line-height:1;display:grid;place-items:center;transition:.2s}
+.sx-cnt-btn:hover:not(:disabled){background:var(--emerald-dim);border-color:var(--emerald-line);color:var(--emerald-bright)}.sx-cnt-btn:disabled{opacity:.35;cursor:not-allowed}
+.sx-cnt-val{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.75rem;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+input.sx-np{width:130px;font-family:var(--font-brand);font-size:3rem;font-weight:800;letter-spacing:-.05em;text-align:center;border:0;border-bottom:3px solid var(--emerald-line);border-radius:0;background:transparent;padding:0 0 2px;box-shadow:none;appearance:textfield;-moz-appearance:textfield}
+input.sx-np:focus{border-color:var(--emerald);box-shadow:none}
+.sx-np::-webkit-inner-spin-button,.sx-np::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sx-chips,.sx-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.sx-chips{margin-bottom:16px}
+.sx-chip{min-width:46px;padding:8px 14px;border-radius:99px;border:1px solid var(--card-border);background:var(--surface);color:var(--mut);font-weight:800;font-size:.85rem;transition:.2s}
+.sx-chip:hover{border-color:var(--emerald-line)}.sx-chip.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.sx-fact{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:.76rem;font-weight:700;background:var(--surface-2);color:var(--mut)}.sx-fact svg{width:14px;height:14px}
+.sx-fact.q{background:var(--emerald-dim);color:var(--emerald-bright)}.sx-fact.bye{background:var(--gold-dim);color:var(--gold-bright)}
+.sx-warn{display:flex;justify-content:center;gap:6px;margin-top:10px;font-size:.8rem;font-weight:600;color:var(--gold-bright)}.sx-warn:empty{display:none}.sx-warn svg{width:15px;height:15px;flex:none}
+/* step 2 */
+.sx-grid,.sx-final{display:grid;gap:16px;align-items:start}
+.sx-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.sx-final{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.sx-grid>.card,.sx-final>.card{margin-bottom:0}
+.sx-slots{display:grid;gap:8px;margin-top:14px}
+.sx-slot{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 8px 8px 10px;border-radius:16px;border:1px solid var(--card-border);background:var(--surface);transition:.2s}
+.sx-slot-n{width:32px;height:32px;border-radius:11px;flex:none;display:grid;place-items:center;font-family:var(--font-brand);font-weight:700;font-size:.8rem;background:var(--surface-2);color:var(--faint)}
+.sx-slot.filled{border-color:var(--emerald-line)}.sx-slot.filled .sx-slot-n{background:linear-gradient(135deg,#10b981,#65a30d);color:#fff}
+.sx-slot.empty{border-style:dashed;background:transparent}.sx-ph{color:var(--faint);font-weight:600}
+.sx-slot.next{border-color:var(--lime);background:var(--lime-dim);box-shadow:0 0 0 3px var(--lime-dim)}
+.sx-slot.repl{border-color:var(--gold);background:var(--gold-dim)}
+.sx-slot-body{flex:1;min-width:0;line-height:1.25}.sx-slot-body b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sx-slot-body small{font-size:.7rem;font-weight:600;color:var(--faint)}
+.sx-ic{width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--faint);display:grid;place-items:center;flex:none;transition:.2s}
+.sx-ic:hover,.sx-ic[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}.sx-ic.danger:hover{background:var(--red-dim);color:var(--red)}
+.sx-add{display:flex;gap:8px}.sx-add input{flex:1;min-width:0}.sx-add .btn{flex:none}
+.sx-list{display:grid;gap:6px;max-height:min(420px,56vh);overflow:auto;padding:2px 4px 2px 2px}
+.sx-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:14px;border:1px solid var(--card-border);background:var(--surface);color:var(--ink);transition:.2s}
+.sx-row:hover:not(:disabled){border-color:var(--emerald-line);background:var(--emerald-dim);transform:translateX(3px)}
+.sx-row:disabled{cursor:not-allowed;background:var(--surface-2)}.sx-row.sel .sx-nm{opacity:.6}
+.sx-nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-st{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:.7rem;font-weight:800;color:var(--faint)}.sx-st svg{width:12px;height:12px}
+.sx-st.go{background:var(--emerald-dim);color:var(--emerald-bright)}.sx-st.in{background:var(--lime-dim);color:var(--sx-lime)}
+.sx-av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.72rem}
+.sx-c0{background:linear-gradient(135deg,#34d399,#059669)}.sx-c1{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}.sx-c2{background:linear-gradient(135deg,#a78bfa,#6d28d9)}.sx-c3{background:linear-gradient(135deg,#22d3ee,#0e7490)}.sx-c4{background:linear-gradient(135deg,#fcd34d,#d97706)}
+.sx-repl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:9px 12px;border-radius:12px;background:var(--gold-dim);color:var(--gold-bright);font-size:.8rem;font-weight:700}.sx-repl .btn{padding:5px 10px;font-size:.72rem}
+.sx-empty{text-align:center;padding:22px 12px;color:var(--mut);font-size:.85rem}.sx-empty svg{width:32px;height:32px;margin:0 auto 8px;color:var(--emerald)}.sx-empty b{color:var(--ink)}
+/* step 3 */
+.sx-shuf{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;border-radius:20px;text-align:left;color:#fff;
+ background:linear-gradient(135deg,#65a30d,#10b981 55%,#059669);box-shadow:0 18px 30px -16px rgba(16,185,129,.95),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .22s var(--ease),box-shadow .25s}
+.sx-shuf:hover{transform:translateY(-2px)}.sx-shuf:active{transform:scale(.98)}
+.sx-shuf-ic{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}.sx-shuf-ic svg{width:26px;height:26px}
+.sx-shuf.spin .sx-shuf-ic svg{animation:sxspin .55s var(--ease)}@keyframes sxspin{to{transform:rotate(360deg)}}
+.sx-shuf b{display:block;font-family:var(--font-brand);font-size:1.02rem;letter-spacing:-.02em}.sx-shuf small{font-size:.76rem;font-weight:600;opacity:.88}
+.sx-line{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.sx-ln{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;border:1px solid var(--card-border);background:var(--surface-2);animation:sxIn .42s var(--ease) both;animation-delay:calc(var(--k)*45ms)}
+@keyframes sxIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.sx-pos{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--font-brand);font-weight:700;background:linear-gradient(135deg,#10b981,#65a30d);box-shadow:0 8px 14px -8px rgba(16,185,129,.9)}
+.sx-ln b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-tag{display:inline-flex;align-items:center;gap:5px;flex:none;padding:3px 9px;border-radius:99px;font-size:.68rem;font-weight:800;background:var(--gold-dim);color:var(--gold-bright)}.sx-tag svg{width:12px;height:12px}
+.sx-confirm{position:sticky;top:12px}
+.sx-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sx-sum div{padding:10px 6px;border-radius:14px;background:var(--surface-2);text-align:center}.sx-sum b{display:block;font-family:var(--font-brand);font-size:1.05rem}
+.sx-sum span{font-size:.62rem;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+body[data-stage="setup"] .btn.sx-start{width:100%;justify-content:center;padding:17px 24px;font-size:1rem;border-radius:16px}
+.sx-edit{width:100%;justify-content:center;margin-top:10px}
+@media(min-width:640px){.sx-slots.many,.sx-line.two{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .sx-grid,.sx-final{grid-template-columns:1fr}.sx-confirm{position:static}
+ .sx-bar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;margin-top:14px;padding:10px;border:1px solid var(--card-border);border-radius:18px;background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+}
+@media(max-width:640px){
+ .sx-seg{padding:8px;justify-content:center}.sx-seg:not(.cur) .sx-seg-t{display:none}.sx-seg.cur{justify-content:flex-start}
+ .sx-cnt-btn{width:50px;height:50px}input.sx-np{font-size:2.6rem;width:110px}
+ .sx-note{flex-basis:100%;order:-1;margin:0;text-align:center}.sx-bar .btn-primary{margin-left:auto}
+}
+@media(pointer:coarse){.sx-ic{width:40px;height:40px}.sx-row{min-height:50px}}
+
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>
@@ -898,7 +995,7 @@ function pick(w){if(busy)return;busy=true;var q=S.stage==='qual',m=q?S.current:c
   var sb=document.querySelector('.match-card .scoreboard'),mc=document.querySelector('.match-card');
   if(sb)sb.classList.add(w===m.a?'won-a':'won-b');if(mc)mc.classList.add('busy');
   setTimeout(function(){busy=false;if(q)record(w,no);else game(w,no)},PICK_DELAY)}
-document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn,.win-btn,.tab');if(!b||b.disabled)return;
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn,.win-btn,.tab,.sx-shuf');if(!b||b.disabled)return;
   var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='ripple';
   d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(d);setTimeout(function(){d.remove()},650)});
 ICON.sound='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
@@ -961,7 +1058,6 @@ function summary(){
   return l.join('\n');
 }
 function copySummary(){try{navigator.clipboard.writeText(summary()).then(function(){toast('Summary copied')},function(){toast('Copy blocked by browser')})}catch(e){toast('Copy not supported')}}
-function shuffleDraft(){var a=draft.slice(0,dn);for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}for(i=0;i<a.length;i++)draft[i]=a[i];fields();toast('Players shuffled')}
 function dots(p){return [0,1].map(function(i){return '<i class="'+(i<p.wins?'on':'')+'"></i>'}).join('')}
 function koDone(){var r=[];if(S.ko)S.ko.sf.concat(S.ko.final?[S.ko.final]:[]).forEach(function(s){if(s.w!==null)r.push(s)});return r}
 function tw(i){var w=S.players[i].wins,pl=S.players[i].played;koDone().forEach(function(s){if(s.a===i||s.b===i){pl++;if(s.w===i)w++}});return{w:w,pl:pl}}
@@ -1215,39 +1311,173 @@ function history(){
   return h+'</table></div></div>';
 }
 
-/* ---------- Setup ---------- */
-function renderSetup(){
-  var h=heroHTML()+stepper()+
-  '<div class="card"><h2 class="setup-title">Tournament Setup</h2><p class="setup-hint">Set the number of competitors and enter their names to begin.</p>'+
-  '<div class="np-field"><label for="np">Number of players <span style="color:var(--faint)">(3–16)</span></label>'+
-  '<input class="np-input" id="np" type="number" min="3" max="16" value="'+dn+'" oninput="setN(this.value)"></div>'+
-  '<div class="frow" id="fields"></div>'+
-  '<div class="err" id="err"></div><div class="setup-actions"><button class="btn btn-primary" onclick="tryStart()">'+ICON.racket+' Start Tournament</button><button class="btn btn-secondary" onclick="shuffleDraft()">'+ICON.shuffle+' Shuffle players</button></div></div>'+
+/* ---------- Setup: player count → saved players → shuffle & confirm ---------- */
+var PKEY='bt_players_v1',SKEY='bt_setup_v1',PL=[],SX={step:1,n:5,slots:[],orig:[],shuf:0,repl:null},NMIN=3,NMAX=16;
+function gid(i){return document.getElementById(i)}
+function nrm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+function plById(id){for(var i=0;i<PL.length;i++)if(PL[i].id===id)return PL[i];return null}
+function fitSlots(a,n){var o=[],seen={};for(var i=0;i<n;i++){var id=a&&a[i];if(id&&plById(id)&&!seen[id]){o.push(id);seen[id]=1}else o.push(null)}return o}
+function filledN(){return SX.slots.filter(Boolean).length}
+function slotOf(id){return SX.slots.indexOf(id)}
+function nextSlot(){return SX.repl!==null?SX.repl:SX.slots.indexOf(null)}
+function saveSX(){try{localStorage.setItem(SKEY,JSON.stringify(SX))}catch(e){}}
+function savePL(){try{localStorage.setItem(PKEY,JSON.stringify(PL))}catch(e){}}
+(function(){
+  try{var r=JSON.parse(localStorage.getItem(PKEY)||'[]');PL=(Array.isArray(r)?r:[]).filter(function(p){return p&&p.id&&typeof p.name==='string'})}catch(e){PL=[]}
+  try{var s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s){var n=parseInt(s.n,10);SX.n=n>=NMIN&&n<=NMAX?n:5;SX.slots=fitSlots(s.slots,SX.n);SX.orig=fitSlots(s.orig,SX.n);SX.step=(s.step===2||s.step===3)?s.step:1;SX.shuf=+s.shuf||0}}catch(e){}
+  if(!SX.slots.length)SX.slots=fitSlots([],SX.n);
+  if(SX.orig.slice().sort().join()!==SX.slots.slice().sort().join()){SX.orig=SX.slots.slice();SX.shuf=0}
+  if(SX.step===3&&filledN()<SX.n){SX.step=2;SX.slots=SX.orig.slice();SX.shuf=0}
+  if(SX.step<3)SX.orig=SX.slots.slice();
+})();
+function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+ICON.next=ic('<path d="m9 6 6 6-6 6"/>');ICON.back=ic('<path d="m15 6-6 6 6 6"/>');ICON.plus=ic('<path d="M12 5v14M5 12h14"/>');ICON.x=ic('<path d="M18 6 6 18M6 6l12 12"/>');ICON.swap=ic('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>');
+function ini(n){var w=nrm(n).split(' ');return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
+function av(n){var s=0;for(var i=0;i<n.length;i++)s+=n.charCodeAt(i);return '<span class="sx-av sx-c'+(s%5)+'">'+esc(ini(n))+'</span>'}
+function plural(k,w){return k+' '+w+(k===1?'':'s')}
+
+function renderSetup(){document.getElementById('app').innerHTML=heroHTML()+stepper()+'<div id="sx"></div>';sxRender(false)}
+function sxRender(anim){
+  var el=gid('sx');if(!el)return;
+  el.innerHTML='<div class="sx-rail" id="sx-rail">'+railHTML()+'</div><div class="sx-pane'+(anim?' sx-in':'')+'">'+(SX.step===1?s1():SX.step===2?s2():s3())+'</div>';
+  var h=document.querySelector('.hero');if(h)h.classList.toggle('min',SX.step>1);
+  if(SX.step===1)cntUpdate();else if(SX.step===2)s2Update();
+}
+function railHTML(){
+  var k=filledN(),L=[['Player count',plural(SX.n,'slot')],['Choose players',SX.step>=2?k+' / '+SX.n+' chosen':'From saved list'],['Shuffle & start','Review lineup']];
+  return L.map(function(x,i){var c=i+1<SX.step?'done':i+1===SX.step?'cur':'';
+    return '<button class="sx-seg '+c+'" '+(i+1<SX.step?'onclick="sxGo('+(i+1)+')"':'disabled')+'><span class="sx-seg-n">'+(c==='done'?ICON.check:i+1)+'</span><span class="sx-seg-t"><b>'+x[0]+'</b><small>'+esc(x[1])+'</small></span></button>'}).join('');
+}
+function sxGo(step){
+  if(step===SX.step)return;
+  if(SX.step===1&&step===2){
+    var n=cntRead(),e=gid('err');
+    if(n===null){e.innerHTML=ICON.alert+'Enter a number of players between '+NMIN+' and '+NMAX+'.';return}
+    var a=SX.slots.slice(),dropped=[];SX.n=n;
+    while(a.length>n){var k=a.lastIndexOf(null);if(k>=0)a.splice(k,1);else dropped.push(a.pop())}
+    SX.slots=fitSlots(a,n);
+    if(dropped.length)toast('Released '+dropped.map(function(id){return '<b>'+esc(plById(id).name)+'</b>'}).join(', ')+' to fit '+n+' slots','yellow');
+  }
+  if(step===3&&filledN()<SX.n){toast('Fill every slot first','yellow');return}
+  if(SX.step===3){SX.slots=SX.orig.slice()} // going back to edit starts from the original selection order
+  SX.step=step;SX.repl=null;SX.shuf=0;SX.orig=SX.slots.slice();saveSX();sxRender(true);
+  var s=gid('sx');if(s)s.scrollIntoView({block:'start'});
+}
+
+/* step 1 — how many players */
+function facts(n){var t=n>=5?4:2;return '<span class="sx-fact q">'+ICON.qualified+' Top '+t+' qualify</span><span class="sx-fact">'+ICON.stage+' '+(n>=5?'Semi-finals + Final':'Straight to the Final')+'</span>'+(n%2?'<span class="sx-fact bye">'+ICON.coffee+' One bye each round</span>':'<span class="sx-fact">'+ICON.match+' Everyone plays each round</span>')}
+function cntRead(){var n=parseInt(gid('np').value,10);return n>=NMIN&&n<=NMAX?n:null}
+function cntUpdate(){
+  var n=cntRead(),f=gid('cn-facts'),w=gid('cn-warn');gid('err').innerHTML='';
+  if(n===null){f.innerHTML='';w.innerHTML='';return}
+  SX.n=n;f.innerHTML=facts(n);
+  document.querySelectorAll('.sx-chip').forEach(function(c){c.classList.toggle('on',+c.dataset.n===n)});
+  gid('cn-m').disabled=n<=NMIN;gid('cn-p').disabled=n>=NMAX;
+  var k=filledN();w.innerHTML=k>n?ICON.alert+' The last '+plural(k-n,'selected player')+' will be released from their slots.':'';
+}
+function setCount(n){gid('np').value=n;cntUpdate()}
+function bump(d){setCount(Math.max(NMIN,Math.min(NMAX,(cntRead()||SX.n)+d)))}
+function s1(){
+  return '<div class="card"><h2>How many players?</h2><p class="setup-hint">Choose the size of the field. Courtrix creates exactly that many slots, then you fill them from your saved players.</p>'+
+  '<div class="sx-cnt"><button class="sx-cnt-btn" id="cn-m" onclick="bump(-1)" aria-label="One fewer player">−</button>'+
+  '<label class="sx-cnt-val"><input class="sx-np" id="np" type="number" inputmode="numeric" min="'+NMIN+'" max="'+NMAX+'" value="'+SX.n+'" oninput="cntUpdate()" onkeydown="if(event.key===\'Enter\')sxGo(2)"><span>players</span></label>'+
+  '<button class="sx-cnt-btn" id="cn-p" onclick="bump(1)" aria-label="One more player">+</button></div>'+
+  '<div class="sx-chips" role="group" aria-label="Quick picks">'+[4,5,6,8,10,12,16].map(function(n){return '<button class="sx-chip" data-n="'+n+'" onclick="setCount('+n+')">'+n+'</button>'}).join('')+'</div>'+
+  '<div class="sx-facts" id="cn-facts"></div><div class="sx-warn" id="cn-warn"></div><div class="err" id="err"></div>'+
+  '<div class="sx-actions"><span class="sx-note">'+(PL.length?plural(PL.length,'saved player')+' ready to pick':'No saved players yet — add them in the next step')+'</span><button class="btn btn-primary" onclick="sxGo(2)">Choose players '+ICON.next+'</button></div></div>'+
   '<div class="card"><h2>Rules</h2><ul class="rules"><li>A player needs <b>2 match wins</b> to qualify; each match gives exactly 1 win.</li>'+
   '<li>Qualified players stop playing; their future matches are cancelled. Results are never changed.</li>'+
   '<li>Qualification ends when <b>4 players</b> have qualified; everyone else is eliminated (with 3–4 players, the top 2 go straight to the final).</li>'+
   '<li>Matches are scheduled in rounds: every active player is paired up once per round (one sits a bye on odd counts), so nobody plays twice before everyone has played once. Repeat pairings are avoided where possible.</li>'+
   '<li>Made a mistake declaring a winner? Use <b>Undo Last Result</b> in the header to instantly revert it.</li>'+
   '<li>Semi-finals: Q1 vs Q4 and Q2 vs Q3. Semi-finals and the final are each a single match.</li></ul></div>';
-  document.getElementById('app').innerHTML=h;fields();
 }
-function defName(i){return i<26?String.fromCharCode(65+i):'P'+(i+1)}
-function setN(v){var n=parseInt(v,10);if(isNaN(n))return;dn=n;if(n>=3&&n<=16)fields();else document.getElementById('fields').innerHTML=''}
-function fields(){
-  for(var i=0;i<dn;i++)if(draft[i]===undefined)draft[i]=defName(i);
-  document.getElementById('fields').innerHTML=Array.from({length:dn},function(_,i){
-    return '<div class="player-field"><span class="player-badge">'+(i+1)+'</span><input value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value" maxlength="24" placeholder="Player '+(i+1)+' name"></div>'}).join('');
+
+/* step 2 — fill slots from saved players */
+function s2(){
+  return '<div class="sx-grid"><section class="card" id="sx-slotcard"></section>'+
+  '<section class="card" id="sx-libcard"><div class="sx-head"><h2>Saved players</h2><span id="sx-libcount"></span></div><div id="sx-repl"></div>'+
+  '<div class="sx-add"><input id="newp" maxlength="24" placeholder="Not in the list? Add a new player" aria-label="New player name" onkeydown="if(event.key===\'Enter\')addNew()"><button class="btn btn-primary" onclick="addNew()">'+ICON.plus+' Add</button></div>'+
+  '<div class="err" id="err"></div><div class="sx-list" id="sx-list"></div><p class="sx-hint">Saved players stay on this device for future tournaments.</p></section></div>'+
+  '<div class="sx-actions sx-bar" id="sx-bar"></div>';
 }
-function tryStart(){
-  var e=document.getElementById('err');
-  if(!(dn>=3&&dn<=16)){e.innerHTML=ICON.alert+'Number of players must be between 3 and 16.';return}
-  var names=draft.slice(0,dn).map(function(x){return (x||'').trim()}),seen={};
-  for(var i=0;i<dn;i++){
-    if(!names[i]){e.innerHTML=ICON.alert+'Player '+(i+1)+' needs a name.';return}
-    var k=names[i].toLowerCase();if(seen[k]){e.innerHTML=ICON.alert+'Duplicate name: "'+names[i]+'". Names must be unique.';return}seen[k]=1;
-  }
-  e.innerHTML='';
-  startTournament(names,dn);
+function slotHTML(i){
+  var id=SX.slots[i],p=id&&plById(id),nx=SX.repl===null&&i===SX.slots.indexOf(null);
+  if(!p)return '<div class="sx-slot empty'+(nx?' next':'')+'"><span class="sx-slot-n">'+(i+1)+'</span><div class="sx-slot-body"><b class="sx-ph">Empty slot</b>'+(nx?'<small>Next to fill</small>':'')+'</div></div>';
+  var rp=SX.repl===i,nm=esc(p.name);
+  return '<div class="sx-slot filled'+(rp?' repl':'')+'"><span class="sx-slot-n">'+(i+1)+'</span><div class="sx-slot-body"><b>'+nm+'</b>'+(rp?'<small>Choose a replacement</small>':'')+'</div>'+
+   '<button class="sx-ic" onclick="replaceSlot('+i+')" title="Replace" aria-label="Replace '+nm+'" aria-pressed="'+rp+'">'+ICON.swap+'</button>'+
+   '<button class="sx-ic danger" onclick="removeSlot('+i+')" title="Remove" aria-label="Remove '+nm+'">'+ICON.x+'</button></div>';
+}
+function rowHTML(p){
+  var si=slotOf(p.id),open=nextSlot()>=0,dis=si>=0||!open;
+  var st=si>=0?'<span class="sx-st in">'+ICON.check+' Slot '+(si+1)+'</span>':!open?'<span class="sx-st">Slots full</span>':'<span class="sx-st go">'+(SX.repl!==null?'Use here':'Select')+'</span>';
+  return '<button class="sx-row'+(si>=0?' sel':'')+'" '+(dis?'disabled ':'')+'onclick="pickPlayer(\''+p.id+'\')" title="'+(si>=0?'Already in slot '+(si+1):'')+'">'+av(p.name)+'<span class="sx-nm">'+esc(p.name)+'</span>'+st+'</button>';
+}
+function s2Update(){
+  var n=SX.n,k=filledN(),left=n-k,sc=gid('sx-slotcard');if(!sc)return;
+  var slots='';for(var i=0;i<n;i++)slots+=slotHTML(i);
+  sc.innerHTML='<div class="sx-head"><h2>Tournament slots</h2><span class="sx-pill'+(left?'':' ok')+'">'+k+' / '+n+'</span></div><div class="bar"><i style="width:'+Math.round(k/n*100)+'%"></i></div><div class="sx-slots'+(n>8?' many':'')+'">'+slots+'</div>';
+  gid('sx-libcount').innerHTML='<span class="sx-pill ok">'+plural(PL.length,'saved player')+'</span> <span class="sx-pill">'+k+' selected</span>';
+  var rp=SX.repl!==null?plById(SX.slots[SX.repl]):null;
+  gid('sx-repl').innerHTML=rp?'<div class="sx-repl"><span>Replacing <b>'+esc(rp.name)+'</b> in slot '+(SX.repl+1)+'. Choose a player below.</span><button class="btn" onclick="replaceSlot('+SX.repl+')">Cancel</button></div>':'';
+  var L=PL.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+  gid('sx-list').innerHTML=L.length?L.map(rowHTML).join(''):'<div class="sx-empty">'+ICON.players+'<b>No saved players yet</b><br>Add your first player above. They will be remembered for every future tournament.</div>';
+  gid('sx-bar').innerHTML='<button class="btn" onclick="sxGo(1)">'+ICON.back+' Back</button><span class="sx-note">'+(left?'Pick '+plural(left,'more player'):'All '+n+' slots filled')+'</span><button class="btn btn-primary" '+(left?'disabled ':'')+'onclick="sxGo(3)">Continue to shuffle '+ICON.next+'</button>';
+  var r=gid('sx-rail');if(r)r.innerHTML=railHTML();
+}
+function pickPlayer(id){
+  if(slotOf(id)>=0){toast('Already selected in slot '+(slotOf(id)+1),'yellow');return}
+  var i=nextSlot();if(i<0){toast('All slots are filled. Remove or replace a player first.','yellow');return}
+  SX.slots[i]=id;SX.orig=SX.slots.slice();SX.repl=null;saveSX();s2Update();
+}
+function removeSlot(i){if(SX.repl===i)SX.repl=null;SX.slots[i]=null;SX.orig=SX.slots.slice();saveSX();s2Update()}
+function replaceSlot(i){SX.repl=SX.repl===i?null:i;s2Update();if(SX.repl!==null&&innerWidth<=900)gid('sx-libcard').scrollIntoView({behavior:'smooth',block:'start'})}
+function addNew(){
+  var inp=gid('newp'),e=gid('err'),name=nrm(inp.value),k=name.toLowerCase(),ex=null;
+  function bad(m){e.innerHTML=ICON.alert+m;inp.focus()}
+  if(!name)return bad('Type a player name first.');
+  PL.forEach(function(p){if(p.name.toLowerCase()===k)ex=p});
+  if(ex){var si=slotOf(ex.id);if(si>=0)return bad(esc(ex.name)+' is already in slot '+(si+1)+'.');
+    if(nextSlot()<0)return bad(esc(ex.name)+' is already saved, but all slots are full.');
+    inp.value='';e.innerHTML='';pickPlayer(ex.id);toast('<b>'+esc(ex.name)+'</b> was already saved, so they were selected','blue');inp.focus();return}
+  var p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:name};
+  PL.push(p);savePL();inp.value='';e.innerHTML='';
+  if(nextSlot()>=0)pickPlayer(p.id);else{s2Update();toast('<b>'+esc(name)+'</b> saved. Slots are full, remove someone to add them.','yellow')}
+  inp.focus();
+}
+
+/* step 3 — shuffle & confirm */
+function isOrig(){return SX.slots.join()===SX.orig.join()}
+function metaText(){return SX.shuf?'Shuffled '+SX.shuf+'×':'Original order'}
+function lineHTML(){return SX.slots.map(function(id,i){var p=plById(id);
+  return '<li class="sx-ln" style="--k:'+i+'"><span class="sx-pos">'+(i+1)+'</span>'+av(p.name)+'<b>'+esc(p.name)+'</b>'+(SX.n%2&&i===0?'<span class="sx-tag">'+ICON.coffee+' Rests first</span>':'')+'</li>'}).join('')}
+function s3(){
+  var n=SX.n;
+  return '<div class="sx-final"><section class="card"><div class="sx-head"><h2>Final lineup</h2><span class="sx-pill" id="sx-meta">'+metaText()+'</span></div>'+
+  '<button class="sx-shuf" onclick="shufflePlayers(this)"><span class="sx-shuf-ic">'+ICON.shuffle+'</span><span><b>Shuffle Players</b><small>A new random order on every tap. Shuffle as often as you like.</small></span></button>'+
+  '<ol class="sx-line'+(n>8?' two':'')+'" id="sx-line" aria-live="polite">'+lineHTML()+'</ol>'+
+  '<div class="sx-foot"><button class="btn" id="sx-restore" onclick="restoreOrder()"'+(isOrig()?' disabled':'')+'>'+ICON.undo+' Restore original order</button><span class="sx-hint">Saved profiles are never changed by shuffling.</span></div></section>'+
+  '<section class="card sx-confirm"><h2>Confirm and start</h2><div class="sx-sum"><div><b>'+n+'</b><span>Players</span></div><div><b>Top '+(n>=5?4:2)+'</b><span>Qualify</span></div><div><b>'+(n%2?'1 / round':'None')+'</b><span>Byes</span></div></div>'+
+  '<p class="setup-hint">Fixtures are generated only when you press Start, using exactly this order.'+(n%2?' With an odd field, position 1 takes the first bye.':'')+'</p>'+
+  '<button class="btn btn-primary sx-start" onclick="confirmStart()">'+ICON.racket+' Start Tournament</button>'+
+  '<button class="btn sx-edit" onclick="sxGo(2)">'+ICON.back+' Edit players</button></section></div>';
+}
+function s3Update(){gid('sx-line').innerHTML=lineHTML();gid('sx-meta').textContent=metaText();gid('sx-restore').disabled=isOrig()}
+function shufflePlayers(btn){
+  var a=SX.slots.slice(),b=a.join(),t=0;
+  do{for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}t++}while(a.join()===b&&t<8);
+  SX.slots=a;SX.shuf++;saveSX();s3Update();
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  if(btn){btn.classList.remove('spin');void btn.offsetWidth;btn.classList.add('spin')}
+}
+function restoreOrder(){SX.slots=SX.orig.slice();SX.shuf=0;saveSX();s3Update()}
+function confirmStart(){
+  if(filledN()!==SX.n){toast('Fill every slot first','yellow');return}
+  var names=SX.slots.map(function(id){return plById(id).name}),n=SX.n;
+  SX={step:1,n:n,slots:fitSlots([],n),orig:[],shuf:0,repl:null};SX.orig=SX.slots.slice();
+  try{localStorage.removeItem(SKEY)}catch(e){}
+  startTournament(names,n);
 }
 /* ===== Courtrix visual layer — decoration only, no tournament logic is touched ===== */
 ICON.racket='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(40 12 12)"><ellipse cx="12" cy="7.6" rx="4.6" ry="5.8"/><path d="M12 1.8v11.6M7.6 5.6h8.8M7.4 9.4h9.2"/><path d="M12 13.4V20"/><path d="M10.4 20.6h3.2" stroke-width="2.2"/></g></svg>';
