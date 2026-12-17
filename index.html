@@ -885,6 +885,9 @@ input.sx-np:focus{border-color:var(--emerald);box-shadow:none}
 .sx-ic:hover,.sx-ic[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}.sx-ic.danger:hover{background:var(--red-dim);color:var(--red)}
 .sx-add{display:flex;gap:8px}.sx-add input{flex:1;min-width:0}.sx-add .btn{flex:none}
 .sx-list{display:grid;gap:6px;max-height:min(420px,56vh);overflow:auto;padding:2px 4px 2px 2px}
+.sx-rw{display:flex;align-items:center;gap:4px}.sx-rw .sx-row{flex:1;min-width:0;width:auto}
+.sx-ic:disabled{opacity:.3;cursor:not-allowed}.sx-ic:disabled:hover{background:transparent;color:var(--faint)}
+.sx-del{flex:none;padding:7px 11px;border-radius:10px;border:1px solid var(--red);background:var(--red-dim);color:var(--red);font-weight:800;font-size:.72rem}
 .sx-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:14px;border:1px solid var(--card-border);background:var(--surface);color:var(--ink);transition:.2s}
 .sx-row:hover:not(:disabled){border-color:var(--emerald-line);background:var(--emerald-dim);transform:translateX(3px)}
 .sx-row:disabled{cursor:not-allowed;background:var(--surface-2)}.sx-row.sel .sx-nm{opacity:.6}
@@ -1331,7 +1334,7 @@ function savePL(){try{localStorage.setItem(PKEY,JSON.stringify(PL))}catch(e){}}
   if(SX.step<3)SX.orig=SX.slots.slice();
 })();
 function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
-ICON.next=ic('<path d="m9 6 6 6-6 6"/>');ICON.back=ic('<path d="m15 6-6 6 6 6"/>');ICON.plus=ic('<path d="M12 5v14M5 12h14"/>');ICON.x=ic('<path d="M18 6 6 18M6 6l12 12"/>');ICON.swap=ic('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>');
+ICON.trash=ic('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>');ICON.next=ic('<path d="m9 6 6 6-6 6"/>');ICON.back=ic('<path d="m15 6-6 6 6 6"/>');ICON.plus=ic('<path d="M12 5v14M5 12h14"/>');ICON.x=ic('<path d="M18 6 6 18M6 6l12 12"/>');ICON.swap=ic('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>');
 function ini(n){var w=nrm(n).split(' ');return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
 function av(n){var s=0;for(var i=0;i<n.length;i++)s+=n.charCodeAt(i);return '<span class="sx-av sx-c'+(s%5)+'">'+esc(ini(n))+'</span>'}
 function plural(k,w){return k+' '+w+(k===1?'':'s')}
@@ -1412,7 +1415,9 @@ function slotHTML(i){
 function rowHTML(p){
   var si=slotOf(p.id),open=nextSlot()>=0,dis=si>=0||!open;
   var st=si>=0?'<span class="sx-st in">'+ICON.check+' Slot '+(si+1)+'</span>':!open?'<span class="sx-st">Slots full</span>':'<span class="sx-st go">'+(SX.repl!==null?'Use here':'Select')+'</span>';
-  return '<button class="sx-row'+(si>=0?' sel':'')+'" '+(dis?'disabled ':'')+'onclick="pickPlayer(\''+p.id+'\')" title="'+(si>=0?'Already in slot '+(si+1):'')+'">'+av(p.name)+'<span class="sx-nm">'+esc(p.name)+'</span>'+st+'</button>';
+  var del=SX.del===p.id?'<button class="sx-del" onclick="delPlayer(\''+p.id+'\')">Delete?</button>':
+    '<button class="sx-ic danger" onclick="delPlayer(\''+p.id+'\')" '+(si>=0?'disabled title="Remove from its slot first" ':'title="Delete saved player" ')+'aria-label="Delete '+esc(p.name)+' from saved players">'+ICON.trash+'</button>';
+  return '<div class="sx-rw"><button class="sx-row'+(si>=0?' sel':'')+'" '+(dis?'disabled ':'')+'onclick="pickPlayer(\''+p.id+'\')" title="'+(si>=0?'Already in slot '+(si+1):'')+'">'+av(p.name)+'<span class="sx-nm">'+esc(p.name)+'</span>'+st+'</button>'+del+'</div>';
 }
 function s2Update(){
   var n=SX.n,k=filledN(),left=n-k,sc=gid('sx-slotcard');if(!sc)return;
@@ -1425,6 +1430,11 @@ function s2Update(){
   gid('sx-list').innerHTML=L.length?L.map(rowHTML).join(''):'<div class="sx-empty">'+ICON.players+'<b>No saved players yet</b><br>Add your first player above. They will be remembered for every future tournament.</div>';
   gid('sx-bar').innerHTML='<button class="btn" onclick="sxGo(1)">'+ICON.back+' Back</button><span class="sx-note">'+(left?'Pick '+plural(left,'more player'):'All '+n+' slots filled')+'</span><button class="btn btn-primary" '+(left?'disabled ':'')+'onclick="sxGo(3)">Continue to shuffle '+ICON.next+'</button>';
   var r=gid('sx-rail');if(r)r.innerHTML=railHTML();
+}
+function delPlayer(id){
+  var p=plById(id);if(!p||slotOf(id)>=0)return;
+  if(SX.del!==id){SX.del=id;s2Update();setTimeout(function(){if(SX.del===id){SX.del=null;if(gid('sx-list'))s2Update()}},3000);return}
+  PL=PL.filter(function(x){return x.id!==id});SX.del=null;savePL();s2Update();toast('<b>'+esc(p.name)+'</b> deleted from saved players','red');
 }
 function pickPlayer(id){
   if(slotOf(id)>=0){toast('Already selected in slot '+(slotOf(id)+1),'yellow');return}
