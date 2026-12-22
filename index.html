@@ -929,6 +929,64 @@ body[data-stage="setup"] .btn.sx-start{width:100%;justify-content:center;padding
 }
 @media(pointer:coarse){.sx-ic{width:40px;height:40px}.sx-row{min-height:50px}}
 
+
+/* ================= v9 — visual polish only ================= */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+h1,h2,h3,.champion-name{text-wrap:balance}
+.card{border-radius:20px}
+.card:not(.modal-card):not(.match-card):not(.champion-card):hover{background-image:none}
+.card h2{text-transform:none;letter-spacing:-.01em;font-size:1.08rem;color:var(--ink)}
+.btn{min-height:42px;border-radius:12px;font-weight:700}
+.btn-primary::before,.win-btn::before{display:none}
+:is(button,input,[role=button]):focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+table th{text-transform:none;letter-spacing:0;font-size:.82rem}
+table td{padding-top:13px;padding-bottom:13px}
+tbody tr:hover td{background:var(--surface-2)}
+/* the match is played on a court */
+.match-card .scoreboard{position:relative;isolation:isolate;align-items:stretch;gap:12px;padding:22px 18px;border-radius:14px;background:#0b6b4f;box-shadow:inset 0 0 0 3px #0b6b4f,inset 0 0 0 4px rgba(255,255,255,.35)}
+.match-card .scoreboard::before{content:'';position:absolute;z-index:0;inset:11px;border-radius:0;pointer-events:none;filter:none;opacity:.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 200' preserveAspectRatio='none' fill='none' stroke='white' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 2H438V198H2ZM2 20H438M2 180H438M30 2V198M410 2V198M160 2V198M280 2V198M2 100H160M280 100H438'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='2' stroke-dasharray='6 4' d='M220 0V200'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.match-card .scoreboard .player-slot{justify-content:center;background:transparent;min-height:130px}
+.match-card .scoreboard .player-name{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.match-card .scoreboard .vs-sep{align-self:center;background:#fff;color:#064e3b}
+.match-card .scoreboard.won-a .player-slot:first-child,.match-card .scoreboard.won-b .player-slot:last-child{animation:none;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px #fde047}
+.win-btn{min-height:78px;border-radius:16px}
+.sx-slot,.sx-row{min-height:56px;border-radius:14px}
+@media(max-width:640px){.card{border-radius:18px}.match-card .scoreboard{padding:18px 12px;gap:6px}.match-card .scoreboard .player-slot{min-height:110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.match-card .scoreboard{background:radial-gradient(ellipse at 22% 50%,rgba(255,255,255,.2),transparent 45%),radial-gradient(ellipse at 78% 50%,rgba(255,255,255,.2),transparent 45%),#0b6b4f}
+.match-card .scoreboard .shuttle,.match-card .scoreboard .shuttle svg{width:36px;height:36px}
+.match-card .scoreboard .idle-sh,.match-card .scoreboard .idle-sh b,.match-card .scoreboard .idle-sh svg{width:32px;height:32px}
+.match-card .scoreboard :is(.shuttle,.idle-sh) svg{filter:drop-shadow(0 0 3px #fde047) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+@keyframes idleX{0%{left:12%;opacity:0}5%{opacity:1}46%,50%{left:80%;opacity:1}95%{opacity:1}100%{left:12%;opacity:0}}
+
+/* court finish: wooden surround, green mat, woven net */
+.match-card .scoreboard{padding:34px 30px;border-radius:18px;background:radial-gradient(ellipse 75% 90% at 50% 40%,rgba(255,255,255,.14),transparent 70%),linear-gradient(180deg,#13946a,#0b7152);box-shadow:0 0 0 7px #c99a63,0 0 0 8px #a97c48,0 20px 30px -14px rgba(6,60,45,.6);margin:14px 8px 26px}
+.match-card .scoreboard::before{inset:14px;opacity:.55}
+.match-card .scoreboard::after{content:'';position:absolute;z-index:0;left:50%;top:6px;bottom:6px;width:12px;margin-left:-6px;border:0;pointer-events:none;animation:none;opacity:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 4px),rgba(3,30,22,.35);border-left:2px solid #fff;border-right:2px solid rgba(255,255,255,.35);box-shadow:6px 0 10px -4px rgba(0,0,0,.35)}
+.match-card .scoreboard .player-name{letter-spacing:-.02em}
+@media(max-width:640px){.match-card .scoreboard{padding:28px 18px;margin:12px 6px 22px}.match-card .scoreboard::before{inset:10px}}
+
+/* name plates, floodlights */
+.match-card .scoreboard .player-slot{justify-content:center;align-items:center}
+.match-card .scoreboard .player-name{display:inline-block;max-width:100%;padding:7px 16px;border-radius:12px;background:rgba(3,38,27,.72);border-bottom:3px solid #6ee7b7;box-shadow:0 8px 16px -8px rgba(0,0,0,.6);text-shadow:none}
+.match-card .scoreboard .player-slot:last-child .player-name{border-bottom-color:#93c5fd}
+.match-card .scoreboard{background:radial-gradient(ellipse 45% 70% at 0 0,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 45% 70% at 100% 0,rgba(255,255,255,.22),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 24px,transparent 24px 48px),linear-gradient(180deg,#149a6f,#096348)}
+.match-card .scoreboard .vs-sep{box-shadow:0 0 0 4px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.35)}
+@media(max-width:640px){.match-card .scoreboard .player-name{padding:6px 8px}}
+
+/* champion celebration */
+.champion-card{overflow:hidden;padding-top:44px;padding-bottom:40px;box-shadow:0 0 0 3px #fbbf24,0 24px 50px -20px rgba(180,120,0,.6)}
+.champion-card .champion-glow{position:absolute;z-index:-1;left:50%;top:100px;right:auto;bottom:auto;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;opacity:1;pointer-events:none;background:repeating-conic-gradient(rgba(253,224,71,.28) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 65%);mask:radial-gradient(circle,#000 8%,transparent 65%);animation:v9spin 22s linear infinite}
+.champion-card .champion-trophy{width:124px;height:124px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;color:#78350f;background:radial-gradient(circle at 35% 28%,#fffbeb,#fde047 45%,#f59e0b);box-shadow:0 0 0 8px rgba(253,224,71,.25),0 0 50px 10px rgba(251,191,36,.55);animation:v9pop .8s cubic-bezier(.2,1.6,.4,1) both,v9float 2.6s .8s ease-in-out infinite}
+.champion-card .champion-trophy svg{width:66px;height:66px}
+.champion-card .champion-name{text-shadow:0 0 28px rgba(251,191,36,.55)}
+.champion-card::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 4px 7px at 12% 5%,#fde047 98%,transparent),radial-gradient(ellipse 4px 7px at 28% 42%,#f472b6 98%,transparent),radial-gradient(ellipse 4px 7px at 43% 79%,#60a5fa 98%,transparent),radial-gradient(ellipse 4px 7px at 61% 26%,#fff 98%,transparent),radial-gradient(ellipse 4px 7px at 76% 63%,#a3e635 98%,transparent),radial-gradient(ellipse 4px 7px at 90% 10%,#fb923c 98%,transparent);background-size:100% 220px;animation:v9fall 4s linear infinite}
+@keyframes v9spin{to{transform:rotate(360deg)}}
+@keyframes v9pop{from{transform:scale(0) rotate(-25deg)}to{transform:scale(1) rotate(0)}}
+@keyframes v9float{50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes v9fall{to{background-position:0 220px}}
+@media print{.champion-card::after,.champion-card .champion-glow{display:none}}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>
@@ -1422,7 +1480,7 @@ function rowHTML(p){
 function s2Update(){
   var n=SX.n,k=filledN(),left=n-k,sc=gid('sx-slotcard');if(!sc)return;
   var slots='';for(var i=0;i<n;i++)slots+=slotHTML(i);
-  sc.innerHTML='<div class="sx-head"><h2>Tournament slots</h2><span class="sx-pill'+(left?'':' ok')+'">'+k+' / '+n+'</span></div><div class="bar"><i style="width:'+Math.round(k/n*100)+'%"></i></div><div class="sx-slots'+(n>8?' many':'')+'">'+slots+'</div>';
+  sc.innerHTML='<div class="sx-head"><h2>Tournament slots</h2><span class="sx-pill'+(left?'':' ok')+'">'+k+' / '+n+'</span></div><div class="bar"><i style="width:'+Math.round(k/n*100)+'%"></i></div><div class="sx-slots'+(n>8?' many':'')+'">'+slots+'</div>'+(lastIds().some(plById)?'<div class="sx-actions"><button class="btn" onclick="useLast()">'+ICON.undo+' Same players as previous</button></div>':'');
   gid('sx-libcount').innerHTML='<span class="sx-pill ok">'+plural(PL.length,'saved player')+'</span> <span class="sx-pill">'+k+' selected</span>';
   var rp=SX.repl!==null?plById(SX.slots[SX.repl]):null;
   gid('sx-repl').innerHTML=rp?'<div class="sx-repl"><span>Replacing <b>'+esc(rp.name)+'</b> in slot '+(SX.repl+1)+'. Choose a player below.</span><button class="btn" onclick="replaceSlot('+SX.repl+')">Cancel</button></div>':'';
@@ -1430,6 +1488,12 @@ function s2Update(){
   gid('sx-list').innerHTML=L.length?L.map(rowHTML).join(''):'<div class="sx-empty">'+ICON.players+'<b>No saved players yet</b><br>Add your first player above. They will be remembered for every future tournament.</div>';
   gid('sx-bar').innerHTML='<button class="btn" onclick="sxGo(1)">'+ICON.back+' Back</button><span class="sx-note">'+(left?'Pick '+plural(left,'more player'):'All '+n+' slots filled')+'</span><button class="btn btn-primary" '+(left?'disabled ':'')+'onclick="sxGo(3)">Continue to shuffle '+ICON.next+'</button>';
   var r=gid('sx-rail');if(r)r.innerHTML=railHTML();
+}
+var LKEY='bt_last_v1';
+function lastIds(){try{var a=JSON.parse(localStorage.getItem(LKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function useLast(){
+  var a=lastIds(),n=a.length;if(n<NMIN||n>NMAX)return;
+  SX.n=n;SX.slots=fitSlots(a,n);SX.orig=SX.slots.slice();SX.repl=null;saveSX();s2Update();
 }
 function delPlayer(id){
   var p=plById(id);if(!p||slotOf(id)>=0)return;
@@ -1485,6 +1549,7 @@ function restoreOrder(){SX.slots=SX.orig.slice();SX.shuf=0;saveSX();s3Update()}
 function confirmStart(){
   if(filledN()!==SX.n){toast('Fill every slot first','yellow');return}
   var names=SX.slots.map(function(id){return plById(id).name}),n=SX.n;
+  try{localStorage.setItem(LKEY,JSON.stringify(SX.slots))}catch(e){}
   SX={step:1,n:n,slots:fitSlots([],n),orig:[],shuf:0,repl:null};SX.orig=SX.slots.slice();
   try{localStorage.removeItem(SKEY)}catch(e){}
   startTournament(names,n);
