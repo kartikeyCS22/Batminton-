@@ -929,6 +929,75 @@ body[data-stage="setup"] .btn.sx-start{width:100%;justify-content:center;padding
 }
 @media(pointer:coarse){.sx-ic{width:40px;height:40px}.sx-row{min-height:50px}}
 
+
+/* ================= v9 — arena, materials, motion (presentation only) ================= */
+:root{--spring:linear(0,.24 8%,.65 18%,.92 30%,1.03 42%,1.035 52%,1.008 70%,1);--gold-line:#d9ad4b;
+--lift:0 1px 1px rgba(9,30,25,.06),0 4px 10px -4px rgba(9,30,25,.08),0 24px 40px -28px rgba(9,30,25,.35)}
+:root[data-theme="dark"]{--lift:0 1px 1px rgba(0,0,0,.4),0 24px 40px -24px rgba(0,0,0,.7)}
+.hero{background:#07130f url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20480%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27w%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23050b10%27/%3E%3Cstop%20offset%3D%27.4%27%20stop-color%3D%27%23102522%27/%3E%3Cstop%20offset%3D%27.42%27%20stop-color%3D%27%233b2c1c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%236b4c2b%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27c%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%230b5c45%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230f7a58%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27b%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23dffcef%27%20stop-opacity%3D%27.16%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23dffcef%27%20stop-opacity%3D%270%27/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%27l%27%3E%3Cstop%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.65%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%270%27/%3E%3C/radialGradient%3E%3CradialGradient%20id%3D%27s%27%20cy%3D%27.7%27%20r%3D%27.65%27%3E%3Cstop%20offset%3D%27.45%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%271%27%20stop-opacity%3D%27.6%27/%3E%3C/radialGradient%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.6%200%200%200%20-.2%27/%3E%3C/filter%3E%3Cpattern%20id%3D%27m%27%20width%3D%277%27%20height%3D%277%27%20patternUnits%3D%27userSpaceOnUse%27%3E%3Cpath%20d%3D%27M0%200H7M0%200V7%27%20stroke%3D%27%23e8f3ee%27%20stroke-opacity%3D%27.4%27%20fill%3D%27none%27/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width%3D%271200%27%20height%3D%27480%27%20fill%3D%27url%28%23w%29%27/%3E%3Cpath%20d%3D%27M0%2098H1200%27%20stroke%3D%27%231d3a38%27%20stroke-width%3D%275%27%20stroke-dasharray%3D%279%207%27/%3E%3Cpath%20d%3D%27M0%20112H1200%27%20stroke%3D%27%231d3a38%27%20stroke-width%3D%275%27%20stroke-dasharray%3D%279%207%27/%3E%3Cpath%20d%3D%27M0%20126H1200%27%20stroke%3D%27%231d3a38%27%20stroke-width%3D%275%27%20stroke-dasharray%3D%279%207%27/%3E%3Cpath%20d%3D%27M0%20140H1200%27%20stroke%3D%27%231d3a38%27%20stroke-width%3D%275%27%20stroke-dasharray%3D%279%207%27/%3E%3Cpath%20d%3D%27M0%20154H1200%27%20stroke%3D%27%231d3a38%27%20stroke-width%3D%275%27%20stroke-dasharray%3D%279%207%27/%3E%3Cpath%20d%3D%27M0%20168H1200%27%20stroke%3D%27%231d3a38%27%20stroke-width%3D%275%27%20stroke-dasharray%3D%279%207%27/%3E%3Cpath%20d%3D%27M0%20190H1200%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%2710%27/%3E%3Cpath%20d%3D%27M410%2C203L790%2C203L1372%2C550L-172%2C550Z%27%20fill%3D%27%230a4535%27/%3E%3Cpath%20d%3D%27M430%2C209L770%2C209L1140%2C470L60%2C470Z%27%20fill%3D%27url%28%23c%29%27/%3E%3Crect%20y%3D%27192%27%20width%3D%271200%27%20height%3D%27288%27%20filter%3D%27url%28%23n%29%27%20opacity%3D%27.35%27/%3E%3Cpath%20d%3D%27M430%2C209L60%2C470M456%2C209L141%2C470M744%2C209L1059%2C470M770%2C209L1140%2C470M430%2C209L770%2C209M423%2C214L777%2C214M376%2C248L824%2C248M294%2C305L906%2C305M120%2C428L1080%2C428M60%2C470L1140%2C470M600%2C209L600%2C248M600%2C305L600%2C470%27%20stroke%3D%27%23f3f7ee%27%20stroke-width%3D%272.4%27%20fill%3D%27none%27%20opacity%3D%27.85%27/%3E%3Cellipse%20cx%3D%27600%27%20cy%3D%27330%27%20rx%3D%27330%27%20ry%3D%2780%27%20fill%3D%27url%28%23l%29%27%20opacity%3D%27.3%27/%3E%3Cpath%20d%3D%27M342%2C272L858%2C272%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%279%27/%3E%3Cpath%20d%3D%27M342%2C207L858%2C207L858%2C140L342%2C140Z%27%20fill%3D%27url%28%23m%29%27/%3E%3Cpath%20d%3D%27M342%2C140L858%2C140%27%20stroke%3D%27%23fff%27%20stroke-width%3D%275%27/%3E%3Cpath%20d%3D%27M342%2C272L342%2C135M858%2C272L858%2C135%27%20stroke%3D%27%23c9d3d6%27%20stroke-width%3D%275%27/%3E%3Cellipse%20cx%3D%27170%27%20cy%3D%2734%27%20rx%3D%2770%27%20ry%3D%2744%27%20fill%3D%27url%28%23l%29%27/%3E%3Crect%20x%3D%27148%27%20y%3D%2731%27%20width%3D%2744%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23f4fff9%27/%3E%3Cpath%20d%3D%27M150%2036L50%20300H290L190%2036Z%27%20fill%3D%27url%28%23b%29%27/%3E%3Cellipse%20cx%3D%27390%27%20cy%3D%2734%27%20rx%3D%2770%27%20ry%3D%2744%27%20fill%3D%27url%28%23l%29%27/%3E%3Crect%20x%3D%27368%27%20y%3D%2731%27%20width%3D%2744%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23f4fff9%27/%3E%3Cpath%20d%3D%27M370%2036L270%20300H510L410%2036Z%27%20fill%3D%27url%28%23b%29%27/%3E%3Cellipse%20cx%3D%27810%27%20cy%3D%2734%27%20rx%3D%2770%27%20ry%3D%2744%27%20fill%3D%27url%28%23l%29%27/%3E%3Crect%20x%3D%27788%27%20y%3D%2731%27%20width%3D%2744%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23f4fff9%27/%3E%3Cpath%20d%3D%27M790%2036L690%20300H930L830%2036Z%27%20fill%3D%27url%28%23b%29%27/%3E%3Cellipse%20cx%3D%271030%27%20cy%3D%2734%27%20rx%3D%2770%27%20ry%3D%2744%27%20fill%3D%27url%28%23l%29%27/%3E%3Crect%20x%3D%271008%27%20y%3D%2731%27%20width%3D%2744%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23f4fff9%27/%3E%3Cpath%20d%3D%27M1010%2036L910%20300H1150L1050%2036Z%27%20fill%3D%27url%28%23b%29%27/%3E%3Crect%20width%3D%271200%27%20height%3D%27480%27%20fill%3D%27url%28%23s%29%27/%3E%3C/svg%3E") center bottom/cover no-repeat;min-height:clamp(340px,34vw,420px);box-shadow:var(--lift),inset 0 0 0 1px rgba(255,255,255,.08)}
+.hero .court-svg,.hero::after{display:none}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46% 58% at 50% 52%,rgba(3,14,11,.62),transparent)}
+.hero.min{min-height:170px;background-position:center 62%}
+.hero .brand-mark{animation:logoPop .9s .1s var(--ease) both;box-shadow:0 18px 30px -12px rgba(0,0,0,.65),inset 0 1px 0 #fff9}
+.hero-tag,.hero-sub,.hero .wordmark{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.scoreboard::after{animation:none;opacity:0}
+.scoreboard.won-a::after,.scoreboard.won-b::after{opacity:1;animation:impact .55s ease-out both}
+.deco .fs:nth-of-type(even){display:none}.deco .big-court{animation:none}
+.card:not(.modal-card):not(.champion-card){box-shadow:var(--lift)}
+h1,h2,.big-title,.champion-name{text-wrap:balance}
+td,.stat-value,.progress-count{font-variant-numeric:tabular-nums}
+.stat-card{transition:transform .5s var(--spring),box-shadow .3s}
+@media(hover:hover){.stat-card:hover,.bracket-node:hover{transform:translateY(-3px);box-shadow:var(--lift)}}
+.bracket-node{border-radius:16px;transition:transform .5s var(--spring),box-shadow .3s;animation:v9in .55s var(--ease) backwards}
+.bracket-node:nth-child(2){animation-delay:.1s}.bracket-node:nth-child(3){animation-delay:.22s;border-color:var(--gold-line)}
+.bracket-players .winner{box-shadow:inset 0 -2px 0 var(--emerald)}
+.match-card,.bracket-live{animation:v9in .45s var(--ease)}
+.champion-card{animation:v9in .7s var(--ease);box-shadow:inset 0 0 0 1px var(--gold-line),inset 0 0 0 6px rgba(217,173,75,.14),0 30px 50px -30px rgba(120,80,10,.55)}
+.champion-trophy{filter:drop-shadow(0 12px 10px rgba(80,50,0,.35))}
+.champion-name{letter-spacing:-.025em}
+.bar i{transition:width .8s var(--ease)}
+.btn,.win-btn{transition:transform .45s var(--spring),box-shadow .25s,background-color .2s,border-color .2s}
+.btn:active:not(:disabled),.win-btn:active{transform:scale(.97);transition-duration:.08s}
+.btn:hover:not(:disabled) svg{transform:none}
+.win-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 18px -14px rgba(0,0,0,.45)}
+.modal-overlay{background:rgba(3,14,11,.55);backdrop-filter:blur(8px) saturate(.8)}
+.modal-card{animation:v9in .55s var(--spring);box-shadow:0 40px 70px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+@keyframes v9in{from{opacity:0;transform:translateY(14px) scale(.975)}}
+@media(max-width:640px){.hero{min-height:320px}.hero.min{min-height:150px}.modal-actions .btn{min-height:46px;justify-content:center}}
+@media print{.hero{display:none}}
+
+/* ================= v10 — match court and matching controls ================= */
+body .scoreboard{min-height:260px;padding:28px 6%;border-radius:18px;overflow:hidden;box-shadow:0 22px 34px -22px rgba(3,30,22,.75)}
+body .scoreboard::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20490%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27f%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%2306100f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23132b27%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27c%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%230d6a4d%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2317936a%27/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%27l%27%3E%3Cstop%20stop-color%3D%27%23eafff5%27%20stop-opacity%3D%27.22%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23eafff5%27%20stop-opacity%3D%270%27/%3E%3C/radialGradient%3E%3Cpattern%20id%3D%27m%27%20width%3D%279%27%20height%3D%279%27%20patternUnits%3D%27userSpaceOnUse%27%3E%3Cpath%20d%3D%27M0%200H9M0%200V9%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.5%27%20fill%3D%27none%27/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width%3D%271000%27%20height%3D%27490%27%20fill%3D%27url%28%23f%29%27/%3E%3Cpath%20d%3D%27M142%2C76L998%2C76L858%2C400L2%2C400Z%27%20fill%3D%27%23000%27%20opacity%3D%27.45%27/%3E%3Cpath%20d%3D%27M142%2C67L998%2C67L858%2C391L2%2C391Z%27%20fill%3D%27%23062d22%27/%3E%3Cpath%20d%3D%27M142%2C58L998%2C58L858%2C382L2%2C382Z%27%20fill%3D%27%230a4c39%27/%3E%3Cpath%20d%3D%27M160%2C80L960%2C80L840%2C360L40%2C360Z%27%20fill%3D%27url%28%23c%29%27/%3E%3Cpath%20d%3D%27M160%2C80L40%2C360M206%2C80L86%2C360M442%2C80L322%2C360M678%2C80L558%2C360M914%2C80L794%2C360M960%2C80L840%2C360M160%2C80L960%2C80M151%2C101L951%2C101M49%2C339L849%2C339M40%2C360L840%2C360M100%2C220L382%2C220M618%2C220L900%2C220%27%20stroke%3D%27%23f4f8f1%27%20stroke-width%3D%272.5%27%20fill%3D%27none%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Cellipse%20cx%3D%27330%27%20cy%3D%27220%27%20rx%3D%27300%27%20ry%3D%27170%27%20fill%3D%27url%28%23l%29%27/%3E%3Cellipse%20cx%3D%27740%27%20cy%3D%27220%27%20rx%3D%27300%27%20ry%3D%27170%27%20fill%3D%27url%28%23l%29%27/%3E%3Cpath%20d%3D%27M560%2C80L584%2C80L464%2C360L440%2C360Z%27%20fill%3D%27%23000%27%20opacity%3D%27.25%27/%3E%3Cpath%20d%3D%27M560%2C80L560%2C-6%27%20stroke%3D%27%23e4ecee%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M560%2C50L440%2C330L440%2C278L560%2C-2Z%27%20fill%3D%27%2306120f%27%20fill-opacity%3D%27.35%27/%3E%3Cpath%20d%3D%27M560%2C50L440%2C330L440%2C278L560%2C-2Z%27%20fill%3D%27url%28%23m%29%27/%3E%3Cpath%20d%3D%27M560%2C-2L440%2C278%27%20stroke%3D%27%23fff%27%20stroke-width%3D%277%27/%3E%3Cpath%20d%3D%27M440%2C360L440%2C274%27%20stroke%3D%27%23e4ecee%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/100% 100%;border-radius:18px;filter:none!important;opacity:1!important;mix-blend-mode:normal}
+body .scoreboard .player-slot{justify-self:center;min-width:min(190px,100%);max-width:100%;padding:14px 16px;border-radius:14px;background:rgba(4,24,18,.78);border:1px solid rgba(255,255,255,.18);border-bottom:4px solid #34d399;box-shadow:0 16px 22px -12px rgba(0,0,0,.65);text-align:center}
+body .scoreboard .player-slot:last-of-type{border-bottom-color:#60a5fa}
+body .scoreboard .player-name{color:#fff;overflow-wrap:anywhere}
+body .scoreboard.won-a .player-slot:first-child{background:#047857}
+body .scoreboard.won-b .player-slot:last-child{background:#1d4ed8}
+body .scoreboard .vs-sep{background:#f8faf7;color:#0b3d2e;border-radius:99px;width:44px;height:44px;display:grid;place-items:center;box-shadow:0 8px 14px -6px rgba(0,0,0,.6)}
+body .win-btn{background:linear-gradient(180deg,#0b8a63,#066a4b);border:1px solid #05573e;color:#fff;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 20px -14px rgba(3,60,40,.9)}
+body .win-btn-b{background:linear-gradient(180deg,#2867e0,#1b4cb8);border-color:#1a429c}
+body .win-btn *{color:#fff}
+body .win-btn:hover:not(:disabled){filter:brightness(1.1)}
+.card:not(.modal-card):not(.champion-card):not(.match-card){border-top-color:rgba(16,185,129,.4)}
+.match-card{padding:18px}
+th{background:var(--surface-2)}
+tbody tr{transition:background-color .2s}
+@media(hover:hover){tbody tr:hover{background:var(--surface-2)}}
+.tabbar{box-shadow:0 -12px 28px -20px rgba(3,30,22,.5)}
+@media(max-width:640px){body .scoreboard{min-height:210px;padding:24px 8px;gap:6px}body .scoreboard .player-slot{min-width:0;width:100%;padding:12px 6px}body .scoreboard .vs-sep{order:0;width:36px;height:36px}.match-card{padding:12px}}
+@media print{body .scoreboard{min-height:0;box-shadow:none}body .scoreboard .player-slot{background:#fff;box-shadow:none}body .scoreboard .player-name{color:#000}}
+body .scoreboard{min-height:400px;padding:14px 3%;align-items:end}
+body .scoreboard .player-slot{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;min-width:min(230px,100%);padding:8px 14px}
+body .scoreboard .player-slot::before{margin:0;flex:none;width:32px;height:32px}
+body .scoreboard .vs-sep{align-self:center;position:absolute;left:50%;bottom:18px;translate:-50% 0;width:38px;height:38px}
+@media(max-width:640px){body .scoreboard{min-height:260px;padding:10px 8px;gap:44px}body .scoreboard .player-slot{min-width:0;gap:6px;padding:7px 6px}body .scoreboard .player-slot::before{display:none}body .scoreboard .vs-sep{width:32px;height:32px;bottom:12px}}
+@media print{body .scoreboard{min-height:0}}
+body .scoreboard{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}
+body .scoreboard .player-slot:first-child{grid-column:1;grid-row:1}
+body .scoreboard .player-slot:last-of-type{grid-column:3;grid-row:1}
+body .scoreboard .player-name{min-width:0}
+@media(max-width:640px){body .scoreboard{gap:4px;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>
