@@ -1002,7 +1002,10 @@ body .scoreboard .player-name{min-width:0}
 <style id="court3d-css">
 body .scoreboard canvas.c3d{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none;border-radius:inherit}
 body .scoreboard.has3d::before,body .scoreboard.has3d>.shuttle,body .scoreboard.has3d .idle-sh{display:none}
-body .scoreboard.has3d .player-slot{backdrop-filter:blur(8px)}
+body .scoreboard.has3d{animation:none}
+body .scoreboard.has3d .player-slot{transition:transform .5s cubic-bezier(.22,1,.36,1),background-color .4s,opacity .4s,filter .4s}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body .scoreboard.has3d .player-slot{transition:none}}
 @media print{body .scoreboard canvas.c3d{display:none}}
 </style>
 </head>
@@ -1739,16 +1742,20 @@ function make(sb){
  var W=0,H=0,F=1,ox=0,oy=0,Y=0,P=0,last=0,won=0,hover=0,mx=0,my=0;
  function cam(x,y,z){var X=x*Math.cos(Y)-y*Math.sin(Y),D=x*Math.sin(Y)+y*Math.cos(Y),d=19+D*Math.cos(P)-z*Math.sin(P),u=D*Math.sin(P)+z*Math.cos(P);return[X/d,-u/d,d]}
  function pr(a){var q=cam(a[0],a[1],a[2]||0);return[ox+q[0]*F,oy+q[1]*F,F/q[2]]}
- function fit(){W=sb.clientWidth;H=sb.clientHeight;var r=Math.min(devicePixelRatio||1,2);c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);
+ function fit(){W=sb.clientWidth;H=sb.clientHeight;var r=Math.min(devicePixelRatio||1,1.5);ck='';c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);
   Y=-.27;P=.5;var q=[],a=[1e9,-1e9,1e9,-1e9];[-6.7,6.7].forEach(function(x){[-3.05,3.05].forEach(function(y){q.push(cam(x,y,0))})});q.push(cam(0,3.05,1.55),cam(0,-3.05,1.55));
   q.forEach(function(p){a=[Math.min(a[0],p[0]),Math.max(a[1],p[0]),Math.min(a[2],p[1]),Math.max(a[3],p[1])]});
   F=Math.min(W*.92/(a[1]-a[0]),H*.7/(a[3]-a[2]));ox=W/2-(a[0]+a[1])/2*F;oy=H*.46-(a[2]+a[3])/2*F}
+ var bg=document.createElement('canvas'),bc=bg.getContext('2d'),ck='',pk='';
+ function court(){var k=[Y.toFixed(3),P.toFixed(3),glowA.x.toFixed(2),glowB.x.toFixed(2),W,H,age>2].join();
+  if(k===ck){g.drawImage(bg,0,0,W,H);return}
+  floor();if(k===pk){bg.width=c.width;bg.height=c.height;bc.drawImage(c,0,0);ck=k}pk=k}
  function path(pts){g.beginPath();pts.forEach(function(p,i){var q=pr(p);g[i?'lineTo':'moveTo'](q[0],q[1])})}
  function quad(x0,x1,y0,y1,f,z){path([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]]);g.closePath();g.fillStyle=f;g.fill()}
  function seg(a,b,col,w){path([a,b]);g.strokeStyle=col;g.lineWidth=w*pr(a)[2];g.stroke()}
  function floor(){
   g.fillStyle='#120c08';g.fillRect(0,0,W,H);
-  for(var j=0;j<52;j++){var y=-10+j*.42,off=(j*37%11)/5;for(var x=-21.6+off,i=0;x<20;x+=2.4,i++){var t=(i*7+j*13)%9;quad(x,x+2.4,y,y+.43,'hsl('+(27+t%3)+',45%,'+(27+t)+'%)')}}
+  for(var j=0;j<52;j++){var y=-10+j*.42,off=(j*37%11)/5;for(var x=-21.6+off,i=0;x<20;x+=4.8,i++){var t=(i*7+j*13)%9;quad(x,x+4.8,y,y+.43,'hsl('+(27+t%3)+',45%,'+(27+t)+'%)')}}
   quad(-7.5,7.5,-3.75,3.75,'#041b13',-.1);quad(-7.5,7.5,-3.75,3.75,'#0a4d37');quad(-6.7,6.7,-3.05,3.05,'#16855a');
   quad(-6.7,0,-3.05,3.05,'rgba(190,255,120,'+Math.max(0,glowA.x)*.3+')');quad(0,6.7,-3.05,3.05,'rgba(90,170,255,'+Math.max(0,glowB.x)*.38+')');
   var L=[],w=.07;[-3.05,-2.59,2.52,2.98].forEach(function(y){L.push([-6.7,6.7,y,y+w])});[-6.7,-5.94,-2.05,1.98,5.87,6.63].forEach(function(x){L.push([x,x+w,-3.05,3.05])});L.push([-6.7,-1.98,-.035,.035],[1.98,6.7,-.035,.035]);
@@ -1784,7 +1791,7 @@ function make(sb){
   for(var i=0;i<3;i++){var s=d/3;Y=yaw.step(s);P=pit.step(s);net.step(s);glowA.step(s);glowB.step(s);
    if(!still&&age>1.2&&sh&&sh.t<sh.T){fly(sh,s);sh.t+=s;if(won&&(sh.t>=sh.T||sh.p[2]<=0)){sh.t=sh.T;sh.p[2]=.05;mark={p:sh.p.slice(),t:0};net.v+=1.6;pit.v-=.5}}}
   if(!still&&age>1.2&&!won&&(!sh||sh.t>=sh.T))rally();
-  floor();
+  court();
   if(mark){mark.t+=d;var k=bez(mark.t/.8);if(mark.t<.8){path(Array.from({length:25},function(_,i){var q=i/24*6.283;return[mark.p[0]+Math.cos(q)*k*1.3,mark.p[1]+Math.sin(q)*k*1.3,0]}));g.strokeStyle='rgba(255,236,150,'+(1-k)+')';g.lineWidth=3;g.stroke()}else mark=null}
   var far=sh&&sh.p[0]>0;
   if(sh&&age>1.2){var q=pr([sh.p[0],sh.p[1],0]),z=Math.max(0,sh.p[2]);g.fillStyle='rgba(0,20,10,'+Math.max(.1,.45-z*.08)+')';g.beginPath();g.ellipse(q[0],q[1],q[2]*(.2+z*.05),q[2]*(.09+z*.02),0,0,7);g.fill()}
